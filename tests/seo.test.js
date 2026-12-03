@@ -19,7 +19,7 @@ test("shop details for Google match data/products.json", () => {
 });
 
 test("pages and files the site links to exist", () => {
-  for (const file of ["privacy.html", "404.html", "sitemap.xml", "assets/images/share.png", "assets/images/icon.svg"]) {
+  for (const file of ["privacy.html", "404.html", "sitemap.xml", "assets/images/share.png", "assets/images/icon.svg", "assets/images/shop-front.jpg"]) {
     assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `${file} is missing`);
   }
 });

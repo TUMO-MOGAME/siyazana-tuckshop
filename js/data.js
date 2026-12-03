@@ -34,6 +34,9 @@ export function checkPriceFile(raw) {
     if (!p || !p.name) problems.push(`${where} has no "name".`);
     if (!p || !p.category) problems.push(`${where} has no "category".`);
     if (!p || !Number.isFinite(p.price) || p.price <= 0) problems.push(`${where} needs a "price" that is a number above 0, without "R".`);
+    if (p && p.stock !== undefined && !["available", "sold-out"].includes(p.stock)) {
+      problems.push(`${where} has an invalid "stock" status; use "available" or "sold-out".`);
+    }
     if (p && p.name && names.has(p.name)) problems.push(`${where} appears twice.`);
     if (p && p.name) names.add(p.name);
   });
@@ -58,7 +61,9 @@ export function readPriceFile(raw) {
       byName.set(product.category, category);
       categories.push(category);
     }
-    byName.get(product.category).products.push({ name: product.name, price: product.price });
+    const item = { name: product.name, price: product.price };
+    if (product.stock) item.stock = product.stock;
+    byName.get(product.category).products.push(item);
   }
 
   return {
@@ -66,6 +71,8 @@ export function readPriceFile(raw) {
       name: raw.store,
       whatsapp: raw.whatsapp,
       pricesConfirmed: raw.pricesConfirmed === true,
+      pricesUpdated: raw.pricesUpdated || "",
+      replyTime: raw.replyTime || "",
       hours,
       payment: raw.payment || "",
       delivery: raw.delivery || "",
