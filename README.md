@@ -68,6 +68,7 @@ Only change prices after the owner confirms, and say who confirmed and when in t
 
 ```
 index.html                   the page (words on the page live here)
+prototype/index.html         standalone interactive prototype; not the live ordering page
 css/styles.css               design tokens (colours, sizes) at the top, then the layout
 js/app.js                    loads the price file, builds the price list and the order box
 js/data.js                   reads and checks products.json (tested)
