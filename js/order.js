@@ -16,10 +16,16 @@ export function orderableItems(categories) {
             key: `${category.id}-${p}-${o}`,
             name: `${product.name} (${option.label})`,
             price: option.price,
+            stock: option.stock || product.stock || "available",
           });
         });
       } else {
-        items.push({ key: `${category.id}-${p}`, name: product.name, price: product.price });
+        items.push({
+          key: `${category.id}-${p}`,
+          name: product.name,
+          price: product.price,
+          stock: product.stock || "available",
+        });
       }
     });
   }
@@ -63,7 +69,7 @@ export function orderMessage(shopName, lines, { name = "", note = "" } = {}) {
   ];
   if (name.trim()) parts.push(`Name: ${name.trim()}`);
   if (note.trim()) parts.push(`Note: ${note.trim()}`);
-  parts.push("", "Please confirm stock and when I can collect.");
+  parts.push("", "Owner will confirm stock and collection time.");
   return parts.join("\n");
 }
 

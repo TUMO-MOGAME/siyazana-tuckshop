@@ -14,6 +14,7 @@ const find = (name) => items.find((i) => i.name === name);
 test("every product becomes an orderable item with a unique key", () => {
   assert.ok(find("Kota - Medium"));
   assert.equal(find("Kota - Medium").price, 25);
+  assert.equal(find("Chips - Small").stock, "sold-out");
   assert.equal(new Set(items.map((i) => i.key)).size, items.length);
 });
 
@@ -50,7 +51,7 @@ test("the WhatsApp message lists every item, the total, name and note", () => {
     "Name: Thabo",
     "Note: Collect at 17:00",
     "",
-    "Please confirm stock and when I can collect.",
+    "Owner will confirm stock and collection time.",
   ].join("\n"));
 });
 

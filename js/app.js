@@ -28,6 +28,7 @@ function stepper(item) {
   const qty = el("span", { class: "qty", "data-qty": item.key, "aria-hidden": "true" }, "0");
   const plus = el("button", { type: "button", class: "step", "data-key": item.key, "data-change": "1", "aria-label": `Add one ${item.name}` }, "+");
   minus.disabled = true;
+  plus.disabled = item.stock === "sold-out";
   box.append(minus, qty, plus);
   return box;
 }
@@ -37,6 +38,10 @@ function row(label, priceText, item, extraClass = "") {
   const text = el("span", { class: "product-text" });
   text.append(el("span", { class: "product-name" }, label));
   if (priceText) text.append(el("span", { class: "product-price" }, priceText));
+  if (item) {
+    const soldOut = item.stock === "sold-out";
+    text.append(el("span", { class: `stock ${soldOut ? "stock-sold" : "stock-open"}` }, soldOut ? "Sold Out" : "Available"));
+  }
   li.append(text, stepper(item));
   return li;
 }
@@ -75,7 +80,7 @@ function renderPriceList(categories, container) {
 function renderCategoryNav(categories, nav) {
   nav.replaceChildren();
   for (const category of categories) nav.append(el("a", { href: `#${category.id}` }, category.name));
-  nav.hidden = false;
+  nav.append(el("a", { href: "#order" }, "Your order"), el("a", { href: "#hours" }, "Hours"));
 }
 
 function renderHours(hours, list) {
@@ -98,6 +103,28 @@ function renderShopTerms(shopDetails, list) {
   list.hidden = rows.length === 0;
 }
 
+function updateOpenStatus(hours) {
+  const now = new Date();
+  const isWeekday = now.getDay() >= 1 && now.getDay() <= 5;
+  const period = hours.find((item) => item.days === (isWeekday ? "Monday to Friday" : "Saturday and Sunday"));
+  if (!period) throw new Error("Opening hours for today could not be found.");
+
+  const toMinutes = (value) => {
+    const [hour, minute] = value.split(":").map(Number);
+    return hour * 60 + minute;
+  };
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  const open = minutes >= toMinutes(period.open) && minutes < toMinutes(period.close);
+  const badge = document.querySelector("[data-open-badge]");
+  const label = document.querySelector("[data-open-label]");
+  if (badge) badge.classList.toggle("closed-badge", !open);
+  if (label) label.textContent = open ? "OPEN NOW" : "CLOSED";
+  document.querySelector("[data-hours-status]")?.replaceChildren(
+    el("strong", {}, open ? "OPEN" : "CLOSED"),
+    el("span", {}, open ? ` Today until ${period.close}` : ` Opens at ${period.open}`)
+  );
+}
+
 /* ---------- Order ---------- */
 
 function updateOrder() {
@@ -109,7 +136,7 @@ function updateOrder() {
     const q = basket.get(item.key) || 0;
     document.querySelector(`[data-qty="${item.key}"]`).textContent = q;
     document.querySelector(`[data-key="${item.key}"][data-change="-1"]`).disabled = q === 0;
-    document.querySelector(`[data-key="${item.key}"][data-change="1"]`).disabled = q >= MAX_QUANTITY;
+    document.querySelector(`[data-key="${item.key}"][data-change="1"]`).disabled = item.stock === "sold-out" || q >= MAX_QUANTITY;
   }
 
   const list = document.querySelector("[data-order-lines]");
@@ -201,6 +228,9 @@ async function start() {
     renderCategoryNav(data.categories, document.querySelector("[data-category-nav]"));
     renderHours(shop.hours, document.querySelector("[data-hours]"));
     renderShopTerms(shop, document.querySelector("[data-shop-terms]"));
+    updateOpenStatus(shop.hours);
+    document.querySelector("[data-prices-updated]").textContent = shop.pricesUpdated ? `Prices updated ${shop.pricesUpdated}` : "Prices may change";
+    document.querySelector("[data-reply-time]").textContent = shop.replyTime ? `Reply in ${shop.replyTime} when busy` : "Reply time may vary";
     document.querySelector("[data-draft-notice]").hidden = shop.pricesConfirmed === true;
     startOrdering();
   } catch (error) {

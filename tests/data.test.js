@@ -18,6 +18,16 @@ test("products are grouped by category, in the order they appear", () => {
   assert.equal(total, raw.products.length);
 });
 
+test("stock statuses are validated and retained for the price list", () => {
+  const { categories } = readPriceFile(raw);
+  const chips = categories.flatMap((category) => category.products).find((product) => product.name === "Chips - Small");
+  assert.equal(chips.stock, "sold-out");
+
+  const bad = { ...raw, products: raw.products.map((product) => ({ ...product })) };
+  bad.products[0].stock = "unknown";
+  assert.match(checkPriceFile(bad).join("\n"), /invalid "stock" status/);
+});
+
 test("opening hours are read into days, open and close", () => {
   const { shop } = readPriceFile(raw);
   assert.deepEqual(shop.hours[0], { days: "Monday to Friday", open: "08:00", close: "20:00" });
