@@ -104,6 +104,19 @@ a { color: var(--color-brand); }
 main section { padding: var(--space-8) 0 0; }
 main { padding-bottom: var(--space-8); }
 
+.shop-photo {
+  margin: 16px 0 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-border);
+}
+
+.shop-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .notice {
   margin: var(--space-6) 0 0;
   padding: var(--space-3) var(--space-4);
