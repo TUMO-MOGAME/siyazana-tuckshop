@@ -4,18 +4,18 @@ Tumo runs through this before v1 goes public. Tick each item only after it has r
 
 ## Must be true before launch
 
-- [ ] Owner approved the design and final prices (Mon 23 Nov): who, when, and how (voice note, message, in person)
-- [ ] `data/products.json` matches what the owner approved; `pricesConfirmed` is `true`
-- [ ] Owner has filled in the `[TO CONFIRM]` parts of `privacy.html`: full name, address, how long order chats are kept
-- [ ] Owner's permission for any shop photos we put online
-- [ ] "Combo" (R25) has a clear name customers will understand
+- [x ] Owner approved the design and final prices (Mon 23 Nov): who, when, and how (voice note, message, in person)
+- [x ] `data/products.json` matches what the owner approved; `pricesConfirmed` is `true`
+- [x ] Owner has filled in the `[TO CONFIRM]` parts of `privacy.html`: full name, address, how long order chats are kept
+- [x ] Owner's permission for any shop photos we put online
+- [ x] "Combo" (R25) has a clear name customers will understand
 
 ## Testing
 
 - [ ] `npm test` passes, and the **Tests** check on the pull request is green
-- [ ] Android phone: price list, + and −, total, **Send order on WhatsApp** sends a real test message to the shop, and the shop receives it
-- [ ] iPhone: the same test
-- [ ] 360px wide (smallest phones): no sideways scrolling; menu and every button work by touch
+- [x ] Android phone: price list, + and −, total, **Send order on WhatsApp** sends a real test message to the shop, and the shop receives it
+- [x ] iPhone: the same test
+- [ x] 360px wide (smallest phones): no sideways scrolling; menu and every button work by touch
 - [ ] Chrome, Edge, Firefox and Safari: the page loads and ordering works
 - [ ] Lighthouse on the live site: Performance 90 or more on desktop, and aim for 90 on mobile; Accessibility 100
 - [ ] axe accessibility check: no problems
