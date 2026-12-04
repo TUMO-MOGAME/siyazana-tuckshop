@@ -1,5 +1,5 @@
 {
-  "store": "Siyazana Tuckshop",
+  "store": "Siyazama Tuckshop",
   "whatsapp": "+27 67 294 7717",
   "pricesConfirmed": true,
   "hours": {
@@ -18,7 +18,7 @@
     { "name": "Chips - Large", "category": "Fast Food", "price": 25 },
     { "name": "Chips - Extra Large", "category": "Fast Food", "price": 30 },
     { "name": "Hot Dog", "category": "Fast Food", "price": 18 },
-    { "name": "Combo", "category": "Fast Food", "price": 25 },
+    { "name": "Combo Hot Dog & Fries", "category": "Fast Food", "price": 25 },
     { "name": "Vetkoek", "category": "Fast Food", "price": 5 },
     { "name": "Vetkoek + Baba Combo", "category": "Fast Food", "price": 18 },
     { "name": "Vetkoek + Baba + Cheese Combo", "category": "Fast Food", "price": 22 },

@@ -6,9 +6,9 @@ Tumo runs through this before v1 goes public. Tick each item only after it has r
 
 - [ ] Owner approved the design and final prices (Mon 23 Nov): who, when, and how (voice note, message, in person)
 - [ ] `data/products.json` matches what the owner approved; `pricesConfirmed` is `true`
-- [ ] Owner has filled in the `[TO CONFIRM]` parts of `privacy.html`: full name, address, how long order chats are kept
+- [ ] `privacy.html`: owner's full name and address filled in (from her WhatsApp chat with Thokozani). Still needed from the owner: how long order chats are kept
 - [ ] Owner's permission for any shop photos we put online
-- [ ] "Combo" (R25) has a clear name customers will understand
+- [x] "Combo" (R25) renamed "Combo Hot Dog & Fries" (confirmed by Thokozani, 4 Dec)
 
 ## Testing
 

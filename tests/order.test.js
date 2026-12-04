@@ -39,9 +39,9 @@ test("order lines, item count and total are right", () => {
 
 test("the WhatsApp message lists every item, the total, name and note", () => {
   const basket = new Map([[find("Kota - Medium").key, 2], [find("Coke 2L").key, 1]]);
-  const message = orderMessage("Siyazana Tuckshop", orderLines(items, basket), { name: " Thabo ", note: "Collect at 17:00" });
+  const message = orderMessage("Siyazama Tuckshop", orderLines(items, basket), { name: " Thabo ", note: "Collect at 17:00" });
   assert.equal(message, [
-    "Hi Siyazana Tuckshop, I would like to order:",
+    "Hi Siyazama Tuckshop, I would like to order:",
     "",
     "2 x Kota - Medium = R50",
     "1 x Coke 2L = R30",
@@ -56,7 +56,7 @@ test("the WhatsApp message lists every item, the total, name and note", () => {
 
 test("name and note are left out when empty", () => {
   const basket = new Map([[find("Vetkoek").key, 1]]);
-  const message = orderMessage("Siyazana Tuckshop", orderLines(items, basket));
+  const message = orderMessage("Siyazama Tuckshop", orderLines(items, basket));
   assert.ok(!message.includes("Name:"));
   assert.ok(!message.includes("Note:"));
 });

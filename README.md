@@ -1,6 +1,6 @@
-# Siyazana Tuckshop: online price list and WhatsApp ordering
+# Siyazama Tuckshop: online price list and WhatsApp ordering
 
-A free, mobile-first website for **Siyazana Tuckshop**, a community tuckshop selling groceries, household essentials and fast food (Kota, chips, hot dogs, vetkoek).
+A free, mobile-first website for **Siyazama Tuckshop**, a community tuckshop selling groceries, household essentials and fast food (Kota, chips, hot dogs, vetkoek).
 
 Customers can see what the shop sells, the prices and the opening hours before they walk over, then send an order straight to the shop on WhatsApp. A QR code poster at the shop door links to the site.
 
